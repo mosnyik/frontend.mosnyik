@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Nyikwagh Moses — frontend developer in Abuja. Six shipped landing pages and multi-page websites across care, finance, mobility, telecoms and media.">
+<meta property="og:title" content="Nyikwagh Moses — Frontend Developer">
+<meta property="og:description" content="Landing pages and production websites, brief to launch. Six live sites across five sectors.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0E6B58" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1011" media="(prefers-color-scheme: dark)">
+<title>Nyikwagh Moses</title>
+<link rel="icon" type="image/jpeg" href="assets/favicon.jpeg">
+<link rel="apple-touch-icon" href="assets/favicon.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500;700&display=swap">
+
+<style>
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; }
+  img { max-width: 100%; display: block; }
+</style>
+<style>
+  :root {
+    --ground: #F1F3F0;
+    --surface: #FBFCFA;
+    --ink: #101718;
+    --ink-2: #4C5A5B;
+    --ink-3: #6F7D7C;
+    --rule: #D9DED8;
+    --rule-strong: #BFC7BF;
+    --accent: #0E6B58;
+    --accent-ink: #0B5445;
+    --accent-soft: #DDEBE5;
+
+    --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+    --body: "Newsreader", Georgia, "Times New Roman", serif;
+    --mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+
+    --measure: 63ch;
+    --pad: clamp(1.25rem, 5vw, 4.5rem);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground: #0B1011;
+      --surface: #131A1B;
+      --ink: #E9EEEC;
+      --ink-2: #9AA7A5;
+      --ink-3: #7A8785;
+      --rule: #212B2C;
+      --rule-strong: #33403F;
+      --accent: #55CDAC;
+      --accent-ink: #7CDCC1;
+      --accent-soft: #133029;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ground: #0B1011;
+    --surface: #131A1B;
+    --ink: #E9EEEC;
+    --ink-2: #9AA7A5;
+    --ink-3: #7A8785;
+    --rule: #212B2C;
+    --rule-strong: #33403F;
+    --accent: #55CDAC;
+    --accent-ink: #7CDCC1;
+    --accent-soft: #133029;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: clamp(1.02rem, 0.4vw + 0.95rem, 1.14rem);
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+    margin: 0;
+  }
+
+  .page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 var(--pad) clamp(3rem, 8vw, 6rem);
+  }
+
+  a { color: var(--accent-ink); }
+  a:focus-visible,
+  .work-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .label {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  /* ---------- masthead ---------- */
+
+  .masthead {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: clamp(3rem, 9vw, 6.5rem) 0 clamp(2rem, 5vw, 3.25rem);
+  }
+
+  .masthead h1 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(2.6rem, 8vw, 5.6rem);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .masthead h1 .quiet {
+    display: block;
+    font-weight: 500;
+    font-size: 0.4em;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+    color: var(--ink-2);
+    margin-top: 0.7rem;
+  }
+
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .meta-row span { display: inline-flex; gap: 0.5rem; align-items: baseline; }
+  .meta-row b {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+
+  .standfirst {
+    max-width: var(--measure);
+    font-size: 1.16em;
+    line-height: 1.58;
+    margin: 0;
+    color: var(--ink-2);
+  }
+  .standfirst strong { color: var(--ink); font-weight: 500; }
+
+  /* ---------- section scaffolding ---------- */
+
+  section { padding-top: clamp(3rem, 7vw, 5rem); }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .section-head h2 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(1.35rem, 2.6vw, 1.9rem);
+    letter-spacing: -0.025em;
+    margin: 0;
+    flex: 1;
+  }
+
+  .section-head .count {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--ink-3);
+    letter-spacing: 0.06em;
+  }
+
+  /* ---------- work index ---------- */
+
+  .work { display: flex; flex-direction: column; }
+
+  .entry {
+    display: grid;
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+    gap: 0.75rem 3rem;
+    padding: clamp(1.75rem, 3.5vw, 2.5rem) 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .entry-id { display: flex; flex-direction: column; gap: 0.55rem; }
+
+  .sector {
+    align-self: start;
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+    background: var(--accent-soft);
+    padding: 0.32rem 0.55rem;
+    border-radius: 2px;
+  }
+
+  .entry-id h3 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.32rem;
+    line-height: 1.16;
+    letter-spacing: -0.022em;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .entry-id .place {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--ink-3);
+    letter-spacing: 0.02em;
+  }
+
+  .entry-body { display: flex; flex-direction: column; gap: 1.15rem; }
+  .entry-body p { margin: 0; max-width: var(--measure); }
+  .entry-body p .term { color: var(--ink); font-weight: 500; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .chip {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.02em;
+    color: var(--ink-2);
+    border: 1px solid var(--rule-strong);
+    border-radius: 2px;
+    padding: 0.25rem 0.5rem;
+    white-space: nowrap;
+  }
+
+  .work-link {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--accent-ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 2px;
+    align-self: start;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+  .work-link:hover { color: var(--ink); border-color: var(--ink); }
+  .work-link .arrow { display: inline-block; transition: transform 0.15s ease; }
+  .work-link:hover .arrow { transform: translateX(3px); }
+
+  /* ---------- capabilities ---------- */
+
+  .spec {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 2rem 3rem;
+    padding-top: 2rem;
+  }
+
+  .spec-col { display: flex; flex-direction: column; gap: 0.8rem; }
+  .spec-col h4 {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin: 0;
+    padding-bottom: 0.7rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .spec-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.4rem; }
+  .spec-col li { font-size: 0.96rem; color: var(--ink-2); line-height: 1.4; }
+
+  /* ---------- practice ---------- */
+
+  .practice {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    gap: 1.75rem 3rem;
+    padding-top: 2rem;
+  }
+  .practice article { display: flex; flex-direction: column; gap: 0.6rem; }
+  .practice h4 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: -0.018em;
+    margin: 0;
+  }
+  .practice p { margin: 0; font-size: 0.98rem; color: var(--ink-2); }
+
+  /* ---------- contact ---------- */
+
+  .contact {
+    margin-top: clamp(3.5rem, 8vw, 5.5rem);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: clamp(1.75rem, 4vw, 2.75rem);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 1.75rem 2.5rem;
+  }
+  .contact-item { display: flex; flex-direction: column; gap: 0.45rem; }
+  .contact-item a, .contact-item .value {
+    font-family: var(--mono);
+    font-size: 0.86rem;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    text-decoration: none;
+    line-height: 1.5;
+  }
+  .contact-item a:hover { color: var(--accent-ink); }
+
+  .colophon {
+    padding-top: 2.5rem;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-3);
+  }
+
+  @media (max-width: 40rem) {
+    .entry { grid-template-columns: 1fr; gap: 1.1rem; }
+    .section-head { flex-direction: column; gap: 0.4rem; align-items: flex-start; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="masthead">
+    <h1>
+      Nyikwagh Moses
+      <span class="quiet">Frontend developer. Landing pages and production websites, brief to launch.</span>
+    </h1>
+
+    <p class="standfirst">
+      I build the pages businesses actually run on — <strong>marketing sites, service pages, booking
+      and enquiry flows</strong> — and I build them alone, from the client's first brief through to the
+      live, indexed, converting page. Six sites below, across five sectors and two countries. Every one
+      of them is someone's front door.
+    </p>
+
+    <div class="meta-row">
+      <span><span class="label">Based</span> <b>Abuja, NG · UTC+1</b></span>
+      <span><span class="label">Working</span> <b>Remote, worldwide</b></span>
+      <span><span class="label">Availability</span> <b>10–20 hrs / week</b></span>
+      <span><span class="label">Experience</span> <b>4+ years</b></span>
+    </div>
+  </header>
+
+  <section>
+    <div class="section-head">
+      <h2>Selected work</h2>
+      <span class="count">6 shipped · all live</span>
+    </div>
+
+    <div class="work">
+
+      <article class="entry">
+        <div class="entry-id">
+          <span class="sector">Disability support</span>
+          <h3>Prime Supports &amp; Care</h3>
+          <span class="place">New Jersey, USA</span>
+        </div>
+        <div class="entry-body">
+          <p>
+            A provider with <span class="term">eleven distinct services</span> and one conversion goal.
+            Rather than compress everything into a single overloaded services page, each service got its
+            own page — so each can rank for its own search terms and act as its own ad landing page —
+            while <span class="term">Request&nbsp;Support</span> stays the one call to action repeated
+            throughout. The hero leads on outcome, not credentials: <em>Empowering Growth, Building
+            Community.</em> Careers doubles as a recruiting funnel, and the site ships with its own
+            accessibility statement.
+          </p>
+          <div class="chips">
+            <span class="chip">Multi-page IA</span>
+            <span class="chip">11 service pages</span>
+            <span class="chip">Enquiry form</span>
+            <span class="chip">On-page SEO</span>
+            <span class="chip">Accessibility</span>
+          </div>
+          <a class="work-link" href="https://www.primesupportsusa.com/" target="_blank" rel="noopener">primesupportsusa.com <span class="arrow">→</span></a>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="entry-id">
+          <span class="sector">Home care</span>
+          <h3>Mankind Care</h3>
+          <span class="place">Newark, New Jersey, USA</span>
+        </div>
+        <div class="entry-body">
+          <p>
+            Same sector, deliberately opposite structure. This client converts on
+            <span class="term">phone calls inside a 9–3 window</span>, not form submissions, so the ten-plus
+            services live on one hub page and click-to-call is the primary action on every screen —
+            sized for a thumb, with the office hours stated next to it so nobody calls into silence.
+            Warm documentary photography over stock; the headline —
+            <em>Care that helps people thrive, every single day</em> — reads to a family member, not a
+            case manager.
+          </p>
+          <div class="chips">
+            <span class="chip">Click-to-call CTA</span>
+            <span class="chip">Services hub</span>
+            <span class="chip">Mobile-first</span>
+            <span class="chip">Semantic HTML</span>
+          </div>
+          <a class="work-link" href="https://www.mankindcare.net/" target="_blank" rel="noopener">mankindcare.net <span class="arrow">→</span></a>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="entry-id">
+          <span class="sector">Financial services</span>
+          <h3>Finesse Plans</h3>
+          <span class="place">USA</span>
+        </div>
+        <div class="entry-body">
+          <p>
+            A fiduciary planning firm with a <span class="term">long consideration cycle</span> — nobody
+            books a financial planner on first visit. The site is built as a trust ladder: a blog,
+            video library and events calendar give a visitor a reason to return, and every one of those
+            surfaces terminates in the same single action,
+            <span class="term">Schedule a Discovery Call</span>. Services organised under the client's
+            own three-part frame — Protect, Prepare, Preserve — so the navigation matches how they
+            already talk to prospects.
+          </p>
+          <div class="chips">
+            <span class="chip">Content library</span>
+            <span class="chip">Repeated single CTA</span>
+            <span class="chip">Events</span>
+            <span class="chip">Booking flow</span>
+          </div>
+          <a class="work-link" href="https://www.finesseplans.com/" target="_blank" rel="noopener">finesseplans.com <span class="arrow">→</span></a>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="entry-id">
+          <span class="sector">Mobility</span>
+          <h3>Drive Boundless Auto Solutions</h3>
+          <span class="place">Metro Atlanta, Georgia, USA</span>
+        </div>
+        <div class="entry-body">
+          <p>
+            The most conversion-focused build here. The hero is a
+            <span class="term">problem statement, not a company name</span> —
+            <em>Stop Working to Pay For Your Car</em> — aimed squarely at gig drivers paying more in
+            car notes than they clear. Below it, a fifty-vehicle fleet rendered as scannable product
+            cards with photo, specs and weekly price, then a
+            <span class="term">Rent Now booking form</span> that captures the renter in one pass.
+            Flat pricing, unlimited miles and no-contract stated above the fold, because those are the
+            three objections that lose the sale.
+          </p>
+          <div class="chips">
+            <span class="chip">Conversion landing page</span>
+            <span class="chip">Product card grid</span>
+            <span class="chip">Booking form</span>
+            <span class="chip">Lead capture</span>
+          </div>
+          <a class="work-link" href="https://www.driveboundless.com/" target="_blank" rel="noopener">driveboundless.com <span class="arrow">→</span></a>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="entry-id">
+          <span class="sector">Telecoms</span>
+          <h3>2dotcom Fiber</h3>
+          <span class="place">Abuja, Nigeria</span>
+        </div>
+        <div class="entry-body">
+          <p>
+            An ISP selling to homes and enterprises off the same site, so the hero carries both —
+            <em>Blazing-Fast Fiber Internet for Homes &amp; Businesses</em> — and splits immediately
+            into <span class="term">Get Started</span> for the residential visitor and
+            <span class="term">Learn More</span> for the buyer who needs the security and uptime detail
+            first. Built with a <span class="term">light/dark theme toggle</span>, a responsive nav that
+            collapses cleanly, and a full sitemap plus legal pages so the domain indexes properly.
+          </p>
+          <div class="chips">
+            <span class="chip">Dual-audience hero</span>
+            <span class="chip">Theme toggle</span>
+            <span class="chip">Responsive nav</span>
+            <span class="chip">Sitemap &amp; legal</span>
+          </div>
+          <a class="work-link" href="https://www.2dotcom.net/" target="_blank" rel="noopener">2dotcom.net <span class="arrow">→</span></a>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="entry-id">
+          <span class="sector">Media</span>
+          <h3>Wyte Image Media</h3>
+          <span class="place">Nigeria</span>
+        </div>
+        <div class="entry-body">
+          <p>
+            A media brand built around a single line — <em>Celebrating African Excellence</em> — where
+            the design had to carry the positioning before a visitor reads a word. An
+            <span class="term">image-led build</span> for a client whose product is imagery, which puts
+            the burden on asset handling and layout discipline rather than copy.
+          </p>
+          <div class="chips">
+            <span class="chip">Brand-led design</span>
+            <span class="chip">Image-heavy layout</span>
+            <span class="chip">Responsive</span>
+          </div>
+          <a class="work-link" href="https://wyteimagemedia.com/" target="_blank" rel="noopener">wyteimagemedia.com <span class="arrow">→</span></a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>Capabilities</h2>
+      <span class="count">Used on shipped work</span>
+    </div>
+
+    <div class="spec">
+      <div class="spec-col">
+        <h4>Core</h4>
+        <ul>
+          <li>HTML5, semantic markup</li>
+          <li>CSS3 — Flexbox, Grid</li>
+          <li>JavaScript (ES6+)</li>
+          <li>Responsive, mobile-first</li>
+        </ul>
+      </div>
+      <div class="spec-col">
+        <h4>Frameworks &amp; styling</h4>
+        <ul>
+          <li>React</li>
+          <li>Next.js</li>
+          <li>Tailwind CSS</li>
+          <li>Component architecture</li>
+        </ul>
+      </div>
+      <div class="spec-col">
+        <h4>Conversion &amp; growth</h4>
+        <ul>
+          <li>Form handling, email capture</li>
+          <li>GA4 events and conversions</li>
+          <li>On-page SEO, meta, Open Graph</li>
+          <li>Core Web Vitals</li>
+          <li>WCAG accessibility basics</li>
+        </ul>
+      </div>
+      <div class="spec-col">
+        <h4>Content &amp; CMS</h4>
+        <ul>
+          <li>Sanity</li>
+          <li>Contentful</li>
+          <li>WordPress — child themes, WP-CLI</li>
+          <li>Site migrations</li>
+        </ul>
+      </div>
+      <div class="spec-col">
+        <h4>Design &amp; delivery</h4>
+        <ul>
+          <li>Figma to code</li>
+          <li>Brief to page</li>
+          <li>Visual identity systems</li>
+          <li>Git, cPanel deployment</li>
+          <li>Cross-browser debugging</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>How I work</h2>
+    </div>
+
+    <div class="practice">
+      <article>
+        <h4>Structure before pixels</h4>
+        <p>
+          Every site above starts with one question: who is arriving, and what single thing do they need
+          to do? The information architecture falls out of that answer — which is why two home care
+          sites in the same state ended up structured in opposite ways.
+        </p>
+      </article>
+      <article>
+        <h4>Solo delivery, start to finish</h4>
+        <p>
+          I run my own studio, so there is no one behind me to catch things. Scoping, design direction,
+          build, deployment and post-launch support are all mine. Several of these clients are on
+          ongoing monthly support.
+        </p>
+      </article>
+      <article>
+        <h4>Built where money is at stake</h4>
+        <p>
+          My other work is fintech and payment infrastructure, where a frontend bug costs someone real
+          money. It set a habit I keep on marketing sites too: I don't ship a page I haven't tried to
+          break.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <div class="contact">
+    <div class="contact-item">
+      <span class="label">Email</span>
+      <a href="mailto:mosnyik@gmail.com">mosnyik@gmail.com</a>
+    </div>
+    <div class="contact-item">
+      <span class="label">Phone</span>
+      <a href="tel:+2348063862295">+234 806 386 2295</a>
+      <a href="tel:+2349076407315">+234 907 640 7315</a>
+    </div>
+    <div class="contact-item">
+      <span class="label">Code</span>
+      <a href="https://github.com/mosnyik" target="_blank" rel="noopener">github.com/mosnyik</a>
+    </div>
+    <div class="contact-item">
+      <span class="label">Education</span>
+      <span class="value">B.Sc. (Ed.) Physics<br>University of Agriculture, Makurdi — 2017</span>
+    </div>
+  </div>
+
+  <p class="colophon">
+    Nyikwagh Moses — Zorex Tech, Abuja. Available for freelance and contract frontend work.
+  </p>
+
+</div>
+</body>
+</html>
